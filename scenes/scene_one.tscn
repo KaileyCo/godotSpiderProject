@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bb2m7bb24i48y"]
 
 [ext_resource type="PackedScene" uid="uid://dle8bmk2ftx0e" path="res://player/player_2d.tscn" id="1_11pc1"]
-[ext_resource type="PackedScene" uid="uid://d1pprs3ii0fpq" path="res://menu/main.tscn" id="2_8k15v"]
+[ext_resource type="PackedScene" uid="uid://d1pprs3ii0fpq" path="res://Pause Menu/main.tscn" id="2_8k15v"]
 [ext_resource type="AudioStream" uid="uid://c5yb72ufw3txt" path="res://audio/Spider Dance - Toby Fox.ogg" id="2_lafl4"]
-[ext_resource type="PackedScene" uid="uid://mbhif8marjjc" path="res://menu/settings_menu.tscn" id="3_hswmj"]
+[ext_resource type="PackedScene" uid="uid://mbhif8marjjc" path="res://Pause Menu/settings_menu.tscn" id="3_hswmj"]
 [ext_resource type="PackedScene" uid="uid://c2t40syx1rirk" path="res://scenes/red_ant.tscn" id="3_natno"]
-[ext_resource type="PackedScene" uid="uid://bsgdiebp8bf8g" path="res://menu/pause_menu.tscn" id="4_14uy7"]
+[ext_resource type="PackedScene" uid="uid://bsgdiebp8bf8g" path="res://Pause Menu/pause_menu.tscn" id="4_14uy7"]
 [ext_resource type="PackedScene" uid="uid://b20yahn7avxgp" path="res://health-system-test/health_system_test.tscn" id="4_d7pav"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_11pc1"]
