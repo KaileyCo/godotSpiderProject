@@ -18,6 +18,7 @@ config/icon="res://assets/icon.svg"
 [audio]
 
 buses/default_bus_layout="uid://r0kjeeank46r"
+
 [autoload]
 
 AudioManager="*uid://dgbmdxphm8bq0"
