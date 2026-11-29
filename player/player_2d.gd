@@ -28,7 +28,7 @@ const AFTERIMAGE_SCENE: PackedScene = preload(
 
 const AFTERIMAGE_INTERVAL = 0.04
 
-const GRAPPLE_MAX_DISTANCE = 2000.0 # Max distance of the grapple
+const GRAPPLE_MAX_DISTANCE = 500.0 # Max distance of the grapple
 const GRAPPLE_HOOK_SPEED = 3200.0 # Speed the grapple shot travels
 const GRAPPLE_PULL_SPEED = 1000.0 # How fast player is pulled
 
@@ -65,6 +65,9 @@ var afterimage_time_remaining: float = 0.0
 @onready var grapple_origin: Marker2D = $GrappleOrigin
 @onready var grapple_ray: RayCast2D = $GrappleOrigin/GrappleRay
 @onready var grapple_rope: Line2D = $GrappleRope
+@onready var grapple_target_effect: Node2D = $GrappleTargetEffect
+
+var current_grapple_target: Node2D = null
 
 # Some variables relating to the grapple
 var grapple_state: int = GrappleState.IDLE
@@ -75,6 +78,9 @@ var hook_position: Vector2
 var grapple_should_pull: bool = true
 var grapple_rope_length: float = 0.0
 
+const DASH_SOUND: AudioStream = preload(
+	"res://audio/whoosh1.ogg"
+)
 
 func _physics_process(delta: float) -> void:
 	# Makes left = -1 and right = 1
@@ -97,6 +103,10 @@ func _physics_process(delta: float) -> void:
 	# Count down the wall-jump control delay.
 	if wall_jump_control_time > 0:
 		wall_jump_control_time -= delta
+	
+	# Update which ring will be targeted.
+	if grapple_state == GrappleState.IDLE:
+		update_grapple_target()
 	
 	# When grapple input (alt) is pressed
 	if Input.is_action_just_pressed("grapple"):
@@ -275,55 +285,97 @@ func try_start_dash(direction: float) -> void:
 
 	dash_time_remaining = DASH_DURATION
 	afterimage_time_remaining = 0.0
+	
+	AudioManager.play_sound(DASH_SOUND)
 
 	if not is_on_floor():
 		air_dash_available = false
 
+func find_nearest_grapple_point() -> Node2D:
+	# No valid ring has been found yet.
+	var closest_point: Node2D = null
+
+	# Rings must be closer than this distance.
+	var closest_distance := GRAPPLE_MAX_DISTANCE
+
+	# Check every node belonging to the grapple_points group.
+	for node in get_tree().get_nodes_in_group("grapple_points"):
+		# Safely treat the group member as a 2D node.
+		var point := node as Node2D
+
+		# Skip anything that isn't a Node2D.
+		if point == null:
+			continue
+
+		# Measure the distance between the player and this ring.
+		var distance := grapple_origin.global_position.distance_to(
+			point.global_position
+		)
+
+		# If this ring is closer than the previous closest ring,
+		# remember it instead.
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_point = point
+
+	return closest_point
+
+func update_grapple_target() -> void:
+	# Find which ring should currently be selected.
+	var new_target := find_nearest_grapple_point()
+
+	# Nothing changed, so no visual update is needed.
+	if new_target == current_grapple_target:
+		return
+
+	# Remove the highlight from the previous ring.
+	if (
+		current_grapple_target != null
+		and is_instance_valid(current_grapple_target)
+		and current_grapple_target.has_method("set_highlighted")
+	):
+		current_grapple_target.set_highlighted(false)
+
+	# Remember the newly selected ring.
+	current_grapple_target = new_target
+
+	# Highlight the new ring, if one was found.
+	if (
+		current_grapple_target != null
+		and current_grapple_target.has_method("set_highlighted")
+	):
+		current_grapple_target.set_highlighted(true)
+		
+	if (
+		current_grapple_target != null
+		and current_grapple_target.has_method("set_highlighted")
+	):
+		current_grapple_target.set_highlighted(true)
+		grapple_target_effect.play(current_grapple_target)
+		
+	if current_grapple_target == null:
+		grapple_target_effect.cancel()
+
 func try_start_grapple(should_pull: bool) -> void:
-	# Gets direction based on movement inputs
-# Get the mouse's position in the game world.
-	var mouse_position := get_global_mouse_position()
+	var target := find_nearest_grapple_point()
 
-	# Create a normalized direction from the grapple origin
-	# toward the mouse.
-	var aim_direction := grapple_origin.global_position.direction_to(
-		mouse_position
-	)
-			
-	var grapple_origin_offset := (
-	grapple_origin.global_position - global_position
-	)
-
-	grapple_ray.target_position = (
-		aim_direction.normalized() * GRAPPLE_MAX_DISTANCE
-	)
-
-	grapple_ray.force_raycast_update()
+	if target == null:
+		return
 
 	grapple_should_pull = should_pull
+	grapple_found_target = true
+	grapple_hit_point = target.global_position
 
-	# Remember whether the ray found a grapple surface.
-	grapple_found_target = grapple_ray.is_colliding()
+	var grapple_origin_offset := (
+		grapple_origin.global_position
+		- global_position
+	)
 
-	if grapple_found_target:
-		# The grapple will travel toward the collision point.
-		grapple_hit_point = grapple_ray.get_collision_point()
+	grapple_destination = (
+		grapple_hit_point
+		- grapple_origin_offset
+	)
 
-		var surface_normal := grapple_ray.get_collision_normal()
-
-		grapple_destination = (
-			grapple_hit_point
-			+ surface_normal * GRAPPLE_SURFACE_OFFSET
-			- grapple_origin_offset
-		)
-	else:
-		# Nothing was hit, so use the end of the RayCast2D
-		# as the grapple's visual destination.
-		grapple_hit_point = grapple_ray.to_global(
-			grapple_ray.target_position
-		)
-
-	# Start the hook at the player in both cases.
 	hook_position = grapple_origin.global_position
 	grapple_state = GrappleState.FIRING
 	grapple_rope.show()
