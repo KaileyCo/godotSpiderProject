@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://bgw2ny4h45esf"]
+
+[ext_resource type="Script" uid="uid://jncvedqsnv0j" path="res://Main Menu/main_menu.gd" id="1_5ms5j"]
+[ext_resource type="Texture2D" uid="uid://d4fjx4o81316r" path="res://Main Menu/360_F_599720625_N2U8AQzhS5y7llrp2AMAQmKL4B6nWHKT.jpg" id="1_ku1ks"]
+[ext_resource type="Script" uid="uid://si4f5qjmnr4j" path="res://Main Menu/settings_menu.gd" id="3_i0jnm"]
+[ext_resource type="AudioStream" uid="uid://degfc7w6pssf7" path="res://Pause Menu/1-08. Minecraft.mp3" id="3_wlfof"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icn4t"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qcgo"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ud6qy"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ffvpu"]
+
+[node name="Main Menu" type="Control" unique_id=1570260100]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 5.0
+offset_top = -20.999998
+offset_right = 5.0
+offset_bottom = -20.999998
+scale = Vector2(1.0000216, 1.0220069)
+script = ExtResource("1_5ms5j")
+
+[node name="Panel" type="Panel" parent="." unique_id=426162186]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(47.983013, 27.04637)
+
+[node name="Background Image" type="Sprite2D" parent="Panel" unique_id=1857227902]
+position = Vector2(19.923717, 20.261503)
+scale = Vector2(0.06260968, 0.108095914)
+texture = ExtResource("1_ku1ks")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1672454750]
+layout_mode = 0
+offset_left = 17.047335
+offset_top = 15.918051
+offset_right = 87.04733
+offset_bottom = 138.91808
+scale = Vector2(0.10745606, 0.10095091)
+theme_override_constants/separation = 15
+
+[node name="Start Button" type="Button" parent="Panel/VBoxContainer" unique_id=697419939]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_icn4t")
+text = "Start"
+
+[node name="Options button" type="Button" parent="Panel/VBoxContainer" unique_id=1134814908]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_2qcgo")
+text = "Options"
+
+[node name="Exit Button" type="Button" parent="Panel/VBoxContainer" unique_id=369674117]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_ud6qy")
+text = "Exit
+"
+
+[node name="Label" type="Label" parent="Panel" unique_id=362684132]
+layout_mode = 0
+offset_left = 14.213057
+offset_top = 4.1604
+offset_right = 106.21306
+offset_bottom = 27.1604
+scale = Vector2(0.13379556, 0.21530932)
+theme_override_colors/font_color = Color(0.43321884, 0.002144321, 0.944395, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ffvpu")
+text = "Spider King "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=663409612]
+stream = ExtResource("3_wlfof")
+autoplay = true
+bus = &"Main Menu Music"
+parameters/looping = false
+
+[node name="Settings Menu" type="Control" parent="." unique_id=1156294227]
+visible = false
+anchors_preset = 0
+offset_left = -6.999849
+offset_top = 23.483206
+offset_right = 33.000153
+offset_bottom = 63.483208
+script = ExtResource("3_i0jnm")
+
+[node name="Panel" type="Panel" parent="Settings Menu" unique_id=1828066854]
+layout_mode = 0
+offset_left = 638.9862
+offset_top = 336.59265
+offset_right = 678.9862
+offset_bottom = 376.59265
+scale = Vector2(17.198397, 10.884439)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Settings Menu/Panel" unique_id=212160846]
+layout_mode = 0
+offset_left = 9.884774
+offset_top = 3.8764427
+offset_right = 121.88477
+offset_bottom = 268.87643
+scale = Vector2(0.17322469, 0.10995668)
+theme_override_constants/separation = 25
+
+[node name="Game_Settings_Label" type="Label" parent="Settings Menu/Panel/VBoxContainer" unique_id=961892189]
+layout_mode = 2
+text = "Game Settings"
+
+[node name="Volume_Label" type="Label" parent="Settings Menu/Panel/VBoxContainer" unique_id=1622871183]
+layout_mode = 2
+text = "Volume"
+
+[node name="Volume" type="HSlider" parent="Settings Menu/Panel/VBoxContainer" unique_id=1527127022]
+layout_mode = 2
+min_value = -20.0
+max_value = 10.0
+step = 0.1
+value = -8.0
+
+[node name="Mute_Label" type="Label" parent="Settings Menu/Panel/VBoxContainer" unique_id=585571099]
+layout_mode = 2
+text = "Mute"
+
+[node name="Mute" type="CheckBox" parent="Settings Menu/Panel/VBoxContainer" unique_id=1327894692]
+layout_mode = 2
+
+[node name="Return_Button" type="Button" parent="Settings Menu/Panel/VBoxContainer" unique_id=993163266]
+layout_mode = 2
+text = "Return
+"
+
+[connection signal="pressed" from="Panel/VBoxContainer/Start Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Options button" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Exit Button" to="." method="_on_exit_button_pressed"]
+[connection signal="value_changed" from="Settings Menu/Panel/VBoxContainer/Volume" to="Settings Menu" method="_on_volume_value_changed"]
+[connection signal="toggled" from="Settings Menu/Panel/VBoxContainer/Mute" to="Settings Menu" method="_on_mute_toggled"]
+[connection signal="pressed" from="Settings Menu/Panel/VBoxContainer/Return_Button" to="Settings Menu" method="_on_return_button_pressed"]
