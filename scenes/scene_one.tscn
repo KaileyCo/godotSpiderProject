@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c2t40syx1rirk" path="res://scenes/red_ant.tscn" id="3_natno"]
 [ext_resource type="PackedScene" uid="uid://bsgdiebp8bf8g" path="res://menu/pause_menu.tscn" id="4_14uy7"]
 [ext_resource type="PackedScene" uid="uid://b20yahn7avxgp" path="res://health-system-test/health_system_test.tscn" id="4_d7pav"]
+[ext_resource type="PackedScene" uid="uid://ja0xxkl1ncmt" path="res://objects/grapple_point.tscn" id="8_hswmj"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_11pc1"]
 
@@ -174,3 +175,9 @@ texture = SubResource("CanvasTexture_cop04")
 position = Vector2(726, 586)
 
 [node name="HealthSystemTest" parent="Ant" unique_id=1780397486 instance=ExtResource("4_d7pav")]
+
+[node name="GrapplePoint" parent="." unique_id=516281026 instance=ExtResource("8_hswmj")]
+position = Vector2(535, 231)
+
+[node name="GrapplePoint2" parent="." unique_id=1077879008 instance=ExtResource("8_hswmj")]
+position = Vector2(1373, 273)
