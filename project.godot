@@ -18,6 +18,9 @@ config/icon="res://assets/icon.svg"
 [audio]
 
 buses/default_bus_layout="uid://r0kjeeank46r"
+[autoload]
+
+AudioManager="*uid://dgbmdxphm8bq0"
 
 [display]
 
@@ -25,6 +28,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+grapple_points=""
 
 [input]
 
