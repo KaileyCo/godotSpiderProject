@@ -75,25 +75,26 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbyvu"]
-size = Vector2(12.000002, 9.600001)
+size = Vector2(12.000002, 8.000002)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ccrme"]
-size = Vector2(60.5, 44)
+size = Vector2(60, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
-size = Vector2(61, 44)
+size = Vector2(60, 40)
 
 [node name="Ant" type="CharacterBody2D" unique_id=305079769 groups=["enemies"]]
 script = ExtResource("1_o2o1p")
 
 [node name="AntSprite" type="AnimatedSprite2D" parent="." unique_id=1753600401]
 texture_filter = 1
+position = Vector2(0, -8)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_37yx2")
-animation = &"walking"
+animation = &"stunned"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863760812]
-position = Vector2(1.999999, 1.999999)
+position = Vector2(1.999999, -2.0000005)
 scale = Vector2(4.999999, 4.999999)
 shape = SubResource("RectangleShape2D_hbyvu")
 
@@ -103,7 +104,7 @@ script = ExtResource("2_ej1ha")
 [node name="Hitbox" type="Area2D" parent="." unique_id=1812653577]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=533370000]
-position = Vector2(1.75, 0)
+position = Vector2(2, -2)
 shape = SubResource("RectangleShape2D_ccrme")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=364989884]
@@ -117,7 +118,7 @@ show_percentage = false
 [node name="DamageArea" type="Area2D" parent="." unique_id=271174085]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1206958145]
-position = Vector2(1.5, 0)
+position = Vector2(2, -2)
 shape = SubResource("RectangleShape2D_6snss")
 
 [node name="Stunned" type="Timer" parent="." unique_id=1171790617]
