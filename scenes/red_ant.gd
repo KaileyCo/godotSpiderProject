@@ -8,12 +8,18 @@ extends CharacterBody2D
 @export var contact_damage: int = 20
 @export var damage_cooldown: float = 3.0
 
+@onready var stun_cooldown = $Stunned
+
 var damage_timer: float = 0.0
 var starting_x: float
 var patrol_direction: int = 1
 
+enum State{
+	WALKING,
+	STUNNED
+}
 
-
+var currentState = State.WALKING
 
 func _physics_process(delta: float) -> void:
 	if damage_timer > 0.0:
@@ -45,7 +51,12 @@ func _physics_process(delta: float) -> void:
 		$AntSprite.flip_h = false
 		
 	
-	$AntSprite.play("default")
+	if currentState == State.WALKING:
+		$AntSprite.play("walking")
+		patrol_speed = 60.0
+	elif currentState == State.STUNNED:
+		velocity = Vector2.ZERO
+		
 	
 	if damage_timer <= 0.0:
 		for body in $DamageArea.get_overlapping_bodies():
@@ -85,3 +96,13 @@ func try_damage_player(player: Node2D) -> void:
 		player_health.take_damage(contact_damage)
 		damage_timer = damage_cooldown
 		print("Spider Health: ", player_health.current_health)
+
+func get_stunned():
+	currentState = State.STUNNED
+	patrol_speed = 0.0
+	$AntSprite.play("stunned")
+	
+	stun_cooldown.start()
+
+func _on_stunned_timeout() -> void:
+	currentState = State.WALKING

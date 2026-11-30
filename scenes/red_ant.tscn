@@ -2,7 +2,16 @@
 
 [ext_resource type="Script" uid="uid://072s4qcfp7ny" path="res://scenes/red_ant.gd" id="1_o2o1p"]
 [ext_resource type="Script" uid="uid://bya46qd61l2o8" path="res://health-system-test/health.gd" id="2_ej1ha"]
+[ext_resource type="Texture2D" uid="uid://cd2uae55tqnma" path="res://assets/StunnedAnt.png" id="2_mg42j"]
 [ext_resource type="Texture2D" uid="uid://k5dlcv4n2gpr" path="res://assets/antSprite-sheet.png" id="2_o2o1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_222kw"]
+atlas = ExtResource("2_mg42j")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgbm3"]
+atlas = ExtResource("2_mg42j")
+region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mg42j"]
 atlas = ExtResource("2_o2o1p")
@@ -32,6 +41,17 @@ region = Rect2(160, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_222kw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgbm3")
+}],
+"loop": 1,
+"name": &"stunned",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_mg42j")
 }, {
 "duration": 1.0,
@@ -50,12 +70,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_yw2ad")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walking",
 "speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbyvu"]
-size = Vector2(12.000002, 8.800001)
+size = Vector2(12.000002, 9.600001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ccrme"]
 size = Vector2(60.5, 44)
@@ -63,18 +83,17 @@ size = Vector2(60.5, 44)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
 size = Vector2(61, 44)
 
-[node name="Ant" type="CharacterBody2D" unique_id=305079769]
+[node name="Ant" type="CharacterBody2D" unique_id=305079769 groups=["enemies"]]
 script = ExtResource("1_o2o1p")
 
 [node name="AntSprite" type="AnimatedSprite2D" parent="." unique_id=1753600401]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_37yx2")
-frame = 5
-frame_progress = 0.89878446
+animation = &"walking"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863760812]
-position = Vector2(1.999999, -9.536743e-07)
+position = Vector2(1.999999, 1.999999)
 scale = Vector2(4.999999, 4.999999)
 shape = SubResource("RectangleShape2D_hbyvu")
 
@@ -101,4 +120,8 @@ show_percentage = false
 position = Vector2(1.5, 0)
 shape = SubResource("RectangleShape2D_6snss")
 
+[node name="Stunned" type="Timer" parent="." unique_id=1171790617]
+wait_time = 3.0
+
 [connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]
+[connection signal="timeout" from="Stunned" to="." method="_on_stunned_timeout"]
