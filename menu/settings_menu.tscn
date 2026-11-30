@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mbhif8marjjc"]
 
 [ext_resource type="Script" uid="uid://cwrpoagn2hei7" path="res://menu/settings_menu.gd" id="1_ufg0w"]
-[ext_resource type="AudioStream" uid="uid://c5yb72ufw3txt" path="res://audio/Spider Dance - Toby Fox.ogg" id="2_0cmel"]
+[ext_resource type="AudioStream" uid="uid://4hfikq2wg02s" path="res://audio/generic game music.mp3" id="2_gqi7j"]
 
 [node name="SettingsMenu" type="Control" unique_id=1018642758]
 layout_mode = 3
@@ -54,7 +54,7 @@ text = "Return
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=20765265]
 position = Vector2(-2, 2)
-stream = ExtResource("2_0cmel")
+stream = ExtResource("2_gqi7j")
 autoplay = true
 
 [connection signal="value_changed" from="Panel/VBoxContainer/Volume" to="." method="_on_volume_value_changed"]

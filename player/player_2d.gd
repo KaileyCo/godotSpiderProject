@@ -76,6 +76,10 @@ var hook_position: Vector2
 var grapple_should_pull: bool = true
 var grapple_rope_length: float = 0.0
 
+const GRAPPLE_SOUND: AudioStream = preload(
+	"res://audio/grappleShotSound.wav"
+)
+
 const DASH_SOUND: AudioStream = preload(
 	"res://audio/whoosh1.ogg"
 )
@@ -375,6 +379,8 @@ func try_start_grapple(should_pull: bool) -> void:
 	hook_position = grapple_origin.global_position
 	grapple_state = GrappleState.FIRING
 	grapple_rope.show()
+	
+	AudioManager.play_sound(GRAPPLE_SOUND)
 
 func handle_grapple_shot(delta: float) -> void:
 	# Move the end of the grapple toward either:
