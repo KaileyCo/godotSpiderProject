@@ -37,6 +37,16 @@ func _physics_process(delta: float) -> void:
 	elif global_position.x <= starting_x - patrol_distance:
 		patrol_direction = 1
 		
+	
+	##Flip Sprite
+	if patrol_direction > 0:
+		$AntSprite.flip_h = true
+	elif patrol_direction < 0:
+		$AntSprite.flip_h = false
+		
+	
+	$AntSprite.play("default")
+	
 	if damage_timer <= 0.0:
 		for body in $DamageArea.get_overlapping_bodies():
 			if body.name == "player":

@@ -1,28 +1,80 @@
 [gd_scene format=3 uid="uid://c2t40syx1rirk"]
 
-[ext_resource type="Texture2D" uid="uid://udnml5cqkuwf" path="res://assets/antSprite.png" id="1_3r2y0"]
 [ext_resource type="Script" uid="uid://072s4qcfp7ny" path="res://scenes/red_ant.gd" id="1_o2o1p"]
-[ext_resource type="Script" uid="uid://bx1ttnk5y50ok" path="res://health-system-test/health.gd" id="2_ej1ha"]
+[ext_resource type="Script" uid="uid://bya46qd61l2o8" path="res://health-system-test/health.gd" id="2_ej1ha"]
+[ext_resource type="Texture2D" uid="uid://k5dlcv4n2gpr" path="res://assets/antSprite-sheet.png" id="2_o2o1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mg42j"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jugv8"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5rsy"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekpnp"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcct5"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yw2ad"]
+atlas = ExtResource("2_o2o1p")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_37yx2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mg42j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jugv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h5rsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekpnp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcct5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yw2ad")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hbyvu"]
-size = Vector2(11.600002, 8.000001)
+size = Vector2(12.000002, 8.800001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ccrme"]
-size = Vector2(59.5, 41)
+size = Vector2(60.5, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6snss"]
-size = Vector2(61, 41)
+size = Vector2(61, 44)
 
 [node name="Ant" type="CharacterBody2D" unique_id=305079769]
 script = ExtResource("1_o2o1p")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=584112176]
+[node name="AntSprite" type="AnimatedSprite2D" parent="." unique_id=1753600401]
 texture_filter = 1
 scale = Vector2(2, 2)
-texture = ExtResource("1_3r2y0")
+sprite_frames = SubResource("SpriteFrames_37yx2")
+frame = 5
+frame_progress = 0.89878446
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863760812]
-position = Vector2(0.99999905, -2.000001)
+position = Vector2(1.999999, -9.536743e-07)
 scale = Vector2(4.999999, 4.999999)
 shape = SubResource("RectangleShape2D_hbyvu")
 
@@ -32,7 +84,7 @@ script = ExtResource("2_ej1ha")
 [node name="Hitbox" type="Area2D" parent="." unique_id=1812653577]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=533370000]
-position = Vector2(1.25, -1.5)
+position = Vector2(1.75, 0)
 shape = SubResource("RectangleShape2D_ccrme")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=364989884]
@@ -46,7 +98,7 @@ show_percentage = false
 [node name="DamageArea" type="Area2D" parent="." unique_id=271174085]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=1206958145]
-position = Vector2(1.5, -2.5)
+position = Vector2(1.5, 0)
 shape = SubResource("RectangleShape2D_6snss")
 
 [connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]
