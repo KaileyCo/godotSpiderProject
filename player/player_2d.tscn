@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1gpaukxwlsfm" path="res://player/player_2d.gd" id="1_u8lj1"]
 [ext_resource type="Texture2D" uid="uid://cwl744lj4bb3w" path="res://assets/spiderSprite-idle.png" id="2_u8lj1"]
 [ext_resource type="Script" uid="uid://cmn0ccie83wvs" path="res://player/grapple_target_effect.gd" id="3_7vfq7"]
+[ext_resource type="Script" uid="uid://bx1ttnk5y50ok" path="res://health-system-test/health.gd" id="3_7vfq7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnrl"]
 size = Vector2(158, 95)
@@ -84,3 +85,13 @@ width = 5.0
 
 [node name="RightCurve" type="Line2D" parent="GrappleTargetEffect" unique_id=414921231]
 width = 5.0
+[node name="Health" type="Node" parent="." unique_id=505675699]
+script = ExtResource("3_7vfq7")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=933489556]
+offset_left = 396.0
+offset_top = 245.0
+offset_right = 591.0
+offset_bottom = 272.0
+value = 100.0
+show_percentage = false

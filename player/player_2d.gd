@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var health = $Health
+@onready var health_bar = $HealthBar
 
 const SPEED = 300.0           # Max speed of the player
 const JUMP_VELOCITY = -400.0  # Power of the jump (negative y means up in godot)
@@ -101,8 +103,6 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("Attack") and !is_attacking:
 		handle_bite(true)
-	if is_attacking:
-		handle_bite(false)
 
 	# Count down the wall-jump control delay.
 	if wall_jump_control_time > 0:
@@ -186,17 +186,21 @@ func _physics_process(delta: float) -> void:
 #bite attack
 func handle_bite(delta: float) -> void:
 	is_attacking = true
+	print("spider bite activated!")
 	velocity.x = facing_direction * DASH_SPEED
 	await get_tree().create_timer(DASH_DURATION_ATT).timeout
 	
 	var overlapping_objects = $attack_area.get_overlapping_areas()
 	for area in overlapping_objects:
-		var parent = area.get_parent()
-		print(parent.name)
-		parent.queue_free()
-	
+		var enemy = area.get_parent()
+		var enemy_health = enemy.get_node_or_null("Health")
+		
+		if enemy_health != null:
+			enemy_health.take_damage(20)
+			print("Enemy Health: ", enemy_health.current_health)
 	velocity.x = 0
-	is_attacking = false
+	is_attacking = false 
+
 
 func create_afterimage() -> void:
 	var afterimage := AFTERIMAGE_SCENE.instantiate() as Sprite2D
@@ -519,3 +523,11 @@ func update_swing_rotation(delta: float) -> void:
 		target_rotation,
 		12.0 * delta
 	)
+
+
+func _ready() -> void:
+	health.health_changed.connect(update_health_bar)
+	update_health_bar(health.current_health, health.max_health)
+func update_health_bar(current: int, maximum: int) -> void:
+	health_bar.max_value = maximum
+	health_bar.value = current 
