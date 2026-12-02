@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://c5yb72ufw3txt" path="res://audio/Spider Dance - Toby Fox.ogg" id="2_lafl4"]
 [ext_resource type="PackedScene" uid="uid://mbhif8marjjc" path="res://menu/settings_menu.tscn" id="3_hswmj"]
 [ext_resource type="PackedScene" uid="uid://c2t40syx1rirk" path="res://scenes/red_ant.tscn" id="3_natno"]
-[ext_resource type="PackedScene" uid="uid://bsgdiebp8bf8g" path="res://menu/pause_menu.tscn" id="4_14uy7"]
+[ext_resource type="PackedScene" uid="uid://bsgdiebp8bf8g" path="res://pause_menu.tscn" id="4_14uy7"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_11pc1"]
 

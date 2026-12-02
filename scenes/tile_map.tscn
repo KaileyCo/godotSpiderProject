@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://bs0vd5q714cko"]
 
-[ext_resource type="Texture2D" uid="uid://dqtsds3v6i4ea" path="res://assets/tilesheet.png" id="1_tjuek"]
+[ext_resource type="Texture2D" uid="uid://rd0eovn5wshv" path="res://assets/tilesheet.png" id="1_tjuek"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_47enk"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tjuek"]
 texture = ExtResource("1_tjuek")
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
-2:0/size_in_atlas = Vector2i(2, 1)
-2:0/0 = 0
-2:1/size_in_atlas = Vector2i(2, 2)
-2:1/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -15.997965, -15.886089, -16, 16, 16, 16)
 0:2/size_in_atlas = Vector2i(2, 2)
 0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16.152596, -15.954407, -9.711376, -16.1526, 3.4683533, -2.5764885, 15.954414, 10.20686, 15.954414, 16.053505, -15.855309, 15.954411)
 0:4/size_in_atlas = Vector2i(2, 2)
 0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -15.997965, -15.886089, -16, 16, 16, 16)
 2:3/size_in_atlas = Vector2i(2, 1)
 2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(15.942024, -8.110855, -16.165775, -8.110855, -15.942028, 7.9989834, 16.053898, 7.8871098)
 2:4/size_in_atlas = Vector2i(2, 2)
 2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 0, -15.997965, -15.886089, -16, 16, 16, 16)
+0:6/size_in_atlas = Vector2i(2, 2)
+0:6/0 = 0
+2:6/size_in_atlas = Vector2i(2, 1)
+2:6/0 = 0
+2:7/size_in_atlas = Vector2i(2, 1)
+2:7/0 = 0
 4:0/size_in_atlas = Vector2i(2, 2)
 4:0/0 = 0
 4:2/size_in_atlas = Vector2i(2, 2)
@@ -26,37 +33,36 @@ texture = ExtResource("1_tjuek")
 4:4/0 = 0
 4:5/size_in_atlas = Vector2i(3, 1)
 4:5/0 = 0
+5:6/size_in_atlas = Vector2i(3, 2)
+5:6/0 = 0
 7:4/0 = 0
 6:2/size_in_atlas = Vector2i(2, 2)
 6:2/0 = 0
-8:4/size_in_atlas = Vector2i(1, 4)
-8:4/0 = 0
-5:6/size_in_atlas = Vector2i(3, 2)
-5:6/0 = 0
-0:6/size_in_atlas = Vector2i(2, 2)
-0:6/0 = 0
-2:6/size_in_atlas = Vector2i(2, 1)
-2:6/0 = 0
-2:7/size_in_atlas = Vector2i(2, 1)
-2:7/0 = 0
 6:0/size_in_atlas = Vector2i(2, 2)
 6:0/0 = 0
 8:0/size_in_atlas = Vector2i(2, 4)
 8:0/0 = 0
 10:0/size_in_atlas = Vector2i(2, 2)
 10:0/0 = 0
+10:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -15.997965, -15.886089, -16, 16, 16, 16)
 10:2/size_in_atlas = Vector2i(2, 1)
 10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(15.942024, -8.110855, -16.165775, -8.110855, -15.942028, 7.9989834, 16.053898, 7.8871098)
 10:3/size_in_atlas = Vector2i(2, 2)
 10:3/0 = 0
+10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, 0, -15.997965, -15.886089, -16, 16, 16, 16)
+8:4/size_in_atlas = Vector2i(1, 4)
+8:4/0 = 0
 9:6/size_in_atlas = Vector2i(1, 2)
 9:6/0 = 0
 10:5/size_in_atlas = Vector2i(2, 3)
 10:5/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_hbyvu"]
-sources/4 = SubResource("TileSetAtlasSource_47enk")
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_tjuek")
 
 [node name="TileMap" type="TileMap" unique_id=158526286]
+texture_filter = 1
 tile_set = SubResource("TileSet_hbyvu")
 format = 2

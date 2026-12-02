@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1gpaukxwlsfm" path="res://player/player_2d.gd" id="1_u8lj1"]
 [ext_resource type="Texture2D" uid="uid://cwl744lj4bb3w" path="res://assets/spiderSprite-idle.png" id="2_u8lj1"]
-[ext_resource type="Script" uid="uid://bx1ttnk5y50ok" path="res://health-system-test/health.gd" id="3_7vfq7"]
+[ext_resource type="Script" uid="uid://bya46qd61l2o8" path="res://health-system-test/health.gd" id="3_7vfq7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnrl"]
 size = Vector2(158, 95)
@@ -32,7 +32,8 @@ position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_0tnrl")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=967665266]
-position = Vector2(-2, -112)
+position = Vector2(-2, -12)
+zoom = Vector2(3, 3)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
@@ -64,12 +65,13 @@ shape = SubResource("CircleShape2D_37yx2")
 script = ExtResource("3_7vfq7")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=933489556]
-offset_left = 396.0
-offset_top = 245.0
-offset_right = 591.0
-offset_bottom = 272.0
+offset_left = -98.0
+offset_top = -157.0
+offset_right = 97.0
+offset_bottom = -130.0
 value = 100.0
 show_percentage = false
+
 [node name="webAim" type="Marker2D" parent="." unique_id=881430786]
 
 [node name="WebStunCooldown" type="Timer" parent="." unique_id=1245697822]
