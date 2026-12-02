@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dle8bmk2ftx0e"]
 
-[ext_resource type="Script" uid="uid://c1gpaukxwlsfm" path="res://player/player_2d.gd" id="1_u8lj1"]
+[ext_resource type="Script" uid="uid://c1gpaukxwlsfm" path="res://Scripts/player_2d.gd" id="1_u8lj1"]
 [ext_resource type="Texture2D" uid="uid://cwl744lj4bb3w" path="res://assets/spiderSprite-idle.png" id="2_u8lj1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnrl"]

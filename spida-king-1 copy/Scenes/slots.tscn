@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://81ao2xhl23hw"]
+
+[ext_resource type="Script" uid="uid://b3jmri67w203x" path="res://Scripts/slots.gd" id="1_j4mng"]
+[ext_resource type="Texture2D" uid="uid://5keu73rt3c4" path="res://sprites/blue_dew_icon.png" id="2_2xkly"]
+
+[node name="Slot" type="Panel" unique_id=1919421074]
+custom_minimum_size = Vector2(128, 128)
+offset_right = 128.0
+offset_bottom = 128.0
+script = ExtResource("1_j4mng")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1666762471]
+position = Vector2(62.999996, 64)
+scale = Vector2(4.0624995, 4)
+texture = ExtResource("2_2xkly")
+
+[node name="Count" type="Label" parent="." unique_id=1210016624]
+layout_mode = 0
+offset_top = 104.0
+offset_right = 128.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 12
+text = "1"
+horizontal_alignment = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

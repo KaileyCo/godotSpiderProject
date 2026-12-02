@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dnfw3hgqa5hk3"]
+
+[ext_resource type="Texture2D" uid="uid://5keu73rt3c4" path="res://sprites/blue_dew_icon.png" id="1_rddop"]
+[ext_resource type="Script" uid="uid://u06xg7qjlqgl" path="res://Scripts/iteminfo.gd" id="1_y37pw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qbrjh"]
+bg_color = Color(0.36866382, 0.21603993, 0.20834902, 1)
+
+[sub_resource type="Animation" id="Animation_frq7u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -300)]
+}
+
+[sub_resource type="Animation" id="Animation_xh5ql"]
+resource_name = "TransIn"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3v3vb"]
+resource_name = "TransOut"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 300)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_36kjf"]
+_data = {
+&"RESET": SubResource("Animation_frq7u"),
+&"TransIn": SubResource("Animation_xh5ql"),
+&"TransOut": SubResource("Animation_3v3vb")
+}
+
+[node name="ItemInfo" type="CanvasLayer" unique_id=253189658]
+process_mode = 3
+offset = Vector2(0, -300)
+transform = Transform2D(1, 0, 0, 1, 0, -300)
+script = ExtResource("1_y37pw")
+
+[node name="BG" type="Panel" parent="." unique_id=934311942]
+offset_left = 304.0
+offset_top = 12.0
+offset_right = 528.0
+offset_bottom = 264.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qbrjh")
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=2049666140]
+libraries/ = SubResource("AnimationLibrary_36kjf")
+
+[node name="Title" type="Label" parent="." unique_id=1511944344]
+offset_left = 360.0
+offset_top = 44.0
+offset_right = 464.0
+offset_bottom = 70.0
+text = "ItemName"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Des" type="Label" parent="." unique_id=66629917]
+offset_left = 360.0
+offset_top = 164.0
+offset_right = 480.0
+offset_bottom = 228.0
+text = "ItemName"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="." unique_id=849127206]
+offset_left = 336.0
+offset_top = 220.0
+offset_right = 386.0
+offset_bottom = 252.0
+text = "Close"
+
+[node name="Use" type="Button" parent="." unique_id=1109240559]
+offset_left = 456.0
+offset_top = 212.0
+offset_right = 506.0
+offset_bottom = 244.0
+text = "Use"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=965742843]
+position = Vector2(416, 108)
+scale = Vector2(1.75, 1.5)
+texture = ExtResource("1_rddop")
+
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Use" to="." method="_on_use_pressed"]
