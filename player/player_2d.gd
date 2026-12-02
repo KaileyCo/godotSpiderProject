@@ -82,6 +82,10 @@ const DASH_SOUND: AudioStream = preload(
 	"res://audio/whoosh1.ogg"
 )
 
+const GRAPPLE_SOUND: AudioStream = preload(
+	"res://audio/generic game music.mp3"
+)
+
 func _physics_process(delta: float) -> void:
 	# Makes left = -1 and right = 1
 	var direction := Input.get_axis("move_left", "move_right")
@@ -379,6 +383,8 @@ func try_start_grapple(should_pull: bool) -> void:
 	hook_position = grapple_origin.global_position
 	grapple_state = GrappleState.FIRING
 	grapple_rope.show()
+	
+	AudioManager.play_sound(GRAPPLE_SOUND)
 
 func handle_grapple_shot(delta: float) -> void:
 	# Move the end of the grapple toward either:
