@@ -10,10 +10,14 @@ config_version=5
 
 [application]
 
-config/name="2D Game Test"
-run/main_scene="uid://bb2m7bb24i48y"
+config/name="2D Game Test (Fix Settings HalfWay Button)"
+run/main_scene="uid://bgw2ny4h45esf"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://r0kjeeank46r"
 
 [autoload]
 

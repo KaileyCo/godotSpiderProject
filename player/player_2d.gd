@@ -78,12 +78,12 @@ var hook_position: Vector2
 var grapple_should_pull: bool = true
 var grapple_rope_length: float = 0.0
 
-const GRAPPLE_SOUND: AudioStream = preload(
-	"res://audio/grappleShotSound.wav"
-)
-
 const DASH_SOUND: AudioStream = preload(
 	"res://audio/whoosh1.ogg"
+)
+
+const GRAPPLE_SOUND: AudioStream = preload(
+	"res://audio/generic game music.mp3"
 )
 
 func _physics_process(delta: float) -> void:
