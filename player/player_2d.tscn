@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c1gpaukxwlsfm" path="res://player/player_2d.gd" id="1_u8lj1"]
 [ext_resource type="Texture2D" uid="uid://cwl744lj4bb3w" path="res://assets/spiderSprite-idle.png" id="2_u8lj1"]
-[ext_resource type="Script" uid="uid://bya46qd61l2o8" path="res://health-system-test/health.gd" id="3_7vfq7"]
+[ext_resource type="Script" uid="uid://cmn0ccie83wvs" path="res://player/grapple_target_effect.gd" id="3_6r7w4"]
+[ext_resource type="Script" uid="uid://bx1ttnk5y50ok" path="res://health-system-test/health.gd" id="3_7vfq7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0tnrl"]
 size = Vector2(158, 95)
@@ -60,6 +61,26 @@ monitorable = false
 position = Vector2(80, 5)
 scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_37yx2")
+
+[node name="GrappleTargetEffect" type="Node2D" parent="." unique_id=1607783403]
+position = Vector2(499, 344)
+script = ExtResource("3_6r7w4")
+
+[node name="LeftLine" type="Line2D" parent="GrappleTargetEffect" unique_id=1647363121]
+z_index = 2
+width = 5.0
+
+[node name="LeftCurve" type="Line2D" parent="GrappleTargetEffect" unique_id=1396597853]
+width = 5.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RightLine" type="Line2D" parent="GrappleTargetEffect" unique_id=8027362]
+z_index = 2
+width = 5.0
+
+[node name="RightCurve" type="Line2D" parent="GrappleTargetEffect" unique_id=414921231]
+width = 5.0
 
 [node name="Health" type="Node" parent="." unique_id=505675699]
 script = ExtResource("3_7vfq7")

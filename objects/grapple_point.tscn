@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ja0xxkl1ncmt"]
+
+[ext_resource type="Script" uid="uid://dttipa6gwo6nj" path="res://objects/grapple_point.gd" id="1_0j6c3"]
+[ext_resource type="Texture2D" uid="uid://bstd40t0vl020" path="res://assets/ring.png" id="1_mi5n4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mi5n4"]
+radius = 115.10864
+
+[node name="GrapplePoint" type="Area2D" unique_id=516281026 groups=["grapple_points"]]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_0j6c3")
+highlighted_color = Color(0, 0, 1, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1604366958]
+texture = ExtResource("1_mi5n4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2132994026]
+position = Vector2(-2, -3)
+shape = SubResource("CircleShape2D_mi5n4")

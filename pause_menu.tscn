@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bsgdiebp8bf8g"]
 
+<<<<<<<< HEAD:pause_menu.tscn
 [ext_resource type="Script" uid="uid://cdcdkjtpaytlu" path="res://menu/pause_menu.gd" id="1_hdmo1"]
+========
+[ext_resource type="Script" uid="uid://cdcdkjtpaytlu" path="res://Pause Menu/pause_menu.gd" id="1_hdmo1"]
+>>>>>>>> main:Pause Menu/pause_menu.tscn
 
 [node name="PauseMenu" type="Control" unique_id=1199802062]
 layout_mode = 3
